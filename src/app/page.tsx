@@ -90,7 +90,7 @@ function ProjectCard({ proj }: { proj: Projects }) {
               <Link
                 className="underline text-[#c19a49] hover:text-[#e8d0b0]"
                 target="_blank"
-                href={proj.inspiration.linkedindev}
+                href={proj.inspiration.linkedin}
               >
                 {proj.inspiration.namedev}
               </Link>

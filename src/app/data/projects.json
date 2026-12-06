@@ -59,7 +59,7 @@
         "liveLink": "https://v0-cotiz-ar.vercel.app",
         "inspiration": {
             "namedev": "Luca Cuello",
-            "linkedindev": "https://www.linkedin.com/in/luca-cuello41",
+            "linkedin": "https://www.linkedin.com/in/luca-cuello41",
             "nameproject": "DolarLive",
             "project": "https://chromewebstore.google.com/detail/dolarlive-cotizaci%C3%B3n-d%C3%B3la/bkmobaaidlobcdldaegkbhhimicbdpcg?hl=es"
         }
@@ -123,7 +123,7 @@
         },
         "githubLink": "FomentAR",
         "coworker": {
-            "name": "Cristian Villavicencio",
+            "namedev": "Cristian Villavicencio",
             "linkedin": "https://www.linkedin.com/in/cristian-villavicencio-19572a177"
         }
     }

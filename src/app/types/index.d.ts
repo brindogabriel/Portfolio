@@ -8,10 +8,20 @@ export interface Projects {
     githubLink?:         string;
     defaultCredentials?: DefaultCredentials;
     liveLink?:           string;
+    inspiration?:           Inspiration;
 }
+
+
 export interface Coworker {
-    name:     string;
+    namedev:     string;
     linkedin: string;
+}
+
+export interface Inspiration {
+    namedev:     string;
+    linkedin: string;
+    nameproject: string
+    project: string
 }
 
 export interface DefaultCredentials {
