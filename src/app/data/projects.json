@@ -118,6 +118,7 @@
         "description": {
             "presentacion": "Aplicación web para consultar las cotizaciones del dólar en un solo lugar (oficial, blue, MEP y CCL), inspirada en la extensión DolarLive."
         },
-        "githubLink": "Cotiz-AR"
+        "githubLink": "Cotiz-AR",
+  "liveLink": "https://v0-cotiz-ar.vercel.app"
     }
 ]
