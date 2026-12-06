@@ -72,7 +72,7 @@ function ProjectCard({ proj }: { proj: Projects }) {
                 target="_blank"
                 href={proj.coworker.linkedin}
               >
-                {proj.coworker.name}
+                {proj.coworker.namedev}
               </Link>
             </p>
           )}
