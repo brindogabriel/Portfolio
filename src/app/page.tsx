@@ -100,7 +100,7 @@ export default function Home() {
                             </Button>
                         </Link>
                         <Link
-                            href="/doc/CV_GABRIEL_BRINDO.pdf"
+                            href="/doc/CV_Gabriel_Brindo_Desarrollador_FullStack.pdf"
                             target="_blank"
                             rel="noopener noreferrer"
                         >
