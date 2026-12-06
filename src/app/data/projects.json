@@ -53,10 +53,16 @@
             "TailwindCSS"
         ],
         "description": {
-            "presentacion": "Aplicación web para consultar las cotizaciones del dólar en un solo lugar (oficial, blue, MEP y CCL), inspirada en la extensión DolarLive."
+            "presentacion": "Aplicación web para consultar las cotizaciones del dólar en un solo lugar (oficial, blue, MEP y CCL)."
         },
         "githubLink": "Cotiz-AR",
-        "liveLink": "https://v0-cotiz-ar.vercel.app"
+        "liveLink": "https://v0-cotiz-ar.vercel.app",
+        "inspiration": {
+            "namedev": "Luca Cuello",
+            "linkedindev": "https://www.linkedin.com/in/luca-cuello41",
+            "nameproject": "DolarLive",
+            "project": "https://chromewebstore.google.com/detail/dolarlive-cotizaci%C3%B3n-d%C3%B3la/bkmobaaidlobcdldaegkbhhimicbdpcg?hl=es"
+        }
     },
     {
         "id": 4,

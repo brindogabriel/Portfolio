@@ -45,79 +45,99 @@ function ProjectCard({ proj }: { proj: Projects }) {
         hasLive && hasGit ? "justify-between" : "justify-center";
 
     return (
-        <CardProject className="bg-[#1a1410] border-[#8c6d4b] overflow-hidden">
-            <div className="aspect-video w-full overflow-hidden">
-                <Link href={cardHref} target="_blank" className="cursor-pointer">
-                    <Image
-                        src={proj.images?.[0]?.src ?? ""}
-                        width={800}
-                        height={400}
-                        alt={proj.name}
-                        className="w-full h-full object-cover object-top transition-transform hover:scale-105"
-                    />
-                </Link>
-            </div>
-            <CardHeader>
-                <CardTitle className="text-[#c19a49]">{proj.name}</CardTitle>
-            </CardHeader>
-            <CardContent>
-                <p className="mb-4 text-[#e8d0b0]/80">
-                    {proj.description.presentacion}
-                </p>
-                {proj.coworker && (
-                    <p className="mb-4 text-[#e8d0b0]/80">
-                        Desarrollado en conjunto con mi compañero{" "}
-                        <Link
-                            className="underline text-[#c19a49] hover:text-[#e8d0b0]"
-                            target="_blank"
-                            href={proj.coworker.linkedin}
-                        >
-                            {proj.coworker.name}
-                        </Link>
-                    </p>
-                )}
-                <div className="flex flex-wrap gap-2 mb-4">
-                    {proj.tecnologies.map((t) => (
-                        <Badge
-                            key={t}
-                            className="bg-[#3d2e24] text-[#e8d0b0] hover:bg-[#4d3e34]"
-                        >
-                            {t}
-                        </Badge>
-                    ))}
-                </div>
-            </CardContent>
-            <CardFooter className={`flex ${footerJustifyClass} w-full`}>
-                {hasLive && (
-                    <Link
-                        href={proj.liveLink!}
-                        target="_blank"
-                        className="cursor-pointer"
-                    >
-                        <Button
-                            variant="outline"
-                            className="cursor-pointer border-[#c19a49] text-[#c19a49] hover:bg-[#c19a49]/20 min-w-[90px]"
-                        >
-                            <Chrome className="mr-2 h-4 w-4" /> Ver
-                        </Button>
-                    </Link>
-                )}
-                {hasGit && (
-                    <Link
-                        href={`${BASE_GITHUB_URL}/${proj.githubLink}`}
-                        target="_blank"
-                        className="cursor-pointer"
-                    >
-                        <Button
-                            variant="outline"
-                            className="border-[#c19a49] text-[#c19a49] hover:bg-[#c19a49]/20 min-w-[90px]"
-                        >
-                            <Github className="mr-2 h-4 w-4" /> Código
-                        </Button>
-                    </Link>
-                )}
-            </CardFooter>
-        </CardProject>
+      <CardProject className="bg-[#1a1410] border-[#8c6d4b] overflow-hidden">
+        <div className="aspect-video w-full overflow-hidden">
+          <Link href={cardHref} target="_blank" className="cursor-pointer">
+            <Image
+              src={proj.images?.[0]?.src ?? ""}
+              width={800}
+              height={400}
+              alt={proj.name}
+              className="w-full h-full object-cover object-top transition-transform hover:scale-105"
+            />
+          </Link>
+        </div>
+        <CardHeader>
+          <CardTitle className="text-[#c19a49]">{proj.name}</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p className="mb-4 text-[#e8d0b0]/80">
+            {proj.description.presentacion}
+          </p>
+          {proj.coworker && (
+            <p className="mb-4 text-[#e8d0b0]/80">
+              Desarrollado en conjunto con mi compañero &nbsp;
+              <Link
+                className="underline text-[#c19a49] hover:text-[#e8d0b0]"
+                target="_blank"
+                href={proj.coworker.linkedin}
+              >
+                {proj.coworker.name}
+              </Link>
+            </p>
+          )}
+          {proj.inspiration && (
+            <p className="mb-4 text-[#e8d0b0]/80">
+              Inspirado en &nbsp;
+              <Link
+                className="underline text-[#c19a49] hover:text-[#e8d0b0]"
+                target="_blank"
+                href={proj.inspiration.project}
+              >
+                {proj.inspiration.nameproject}
+              </Link>
+              de &nbsp;
+              <Link
+                className="underline text-[#c19a49] hover:text-[#e8d0b0]"
+                target="_blank"
+                href={proj.inspiration.linkedindev}
+              >
+                {proj.inspiration.namedev}
+              </Link>
+            </p>
+          )}
+          <div className="flex flex-wrap gap-2 mb-4">
+            {proj.tecnologies.map((t) => (
+              <Badge
+                key={t}
+                className="bg-[#3d2e24] text-[#e8d0b0] hover:bg-[#4d3e34]"
+              >
+                {t}
+              </Badge>
+            ))}
+          </div>
+        </CardContent>
+        <CardFooter className={`flex ${footerJustifyClass} w-full`}>
+          {hasLive && (
+            <Link
+              href={proj.liveLink!}
+              target="_blank"
+              className="cursor-pointer"
+            >
+              <Button
+                variant="outline"
+                className="cursor-pointer border-[#c19a49] text-[#c19a49] hover:bg-[#c19a49]/20 min-w-[90px]"
+              >
+                <Chrome className="mr-2 h-4 w-4" /> Ver
+              </Button>
+            </Link>
+          )}
+          {hasGit && (
+            <Link
+              href={`${BASE_GITHUB_URL}/${proj.githubLink}`}
+              target="_blank"
+              className="cursor-pointer"
+            >
+              <Button
+                variant="outline"
+                className="border-[#c19a49] text-[#c19a49] hover:bg-[#c19a49]/20 min-w-[90px]"
+              >
+                <Github className="mr-2 h-4 w-4" /> Código
+              </Button>
+            </Link>
+          )}
+        </CardFooter>
+      </CardProject>
     );
 }
 
