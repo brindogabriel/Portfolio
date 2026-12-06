@@ -78,15 +78,15 @@ function ProjectCard({ proj }: { proj: Projects }) {
           )}
           {proj.inspiration && (
             <p className="mb-4 text-[#e8d0b0]/80">
-              Inspirado en &nbsp;
+              Inspirado en{" "}
               <Link
                 className="underline text-[#c19a49] hover:text-[#e8d0b0]"
                 target="_blank"
                 href={proj.inspiration.project}
               >
                 {proj.inspiration.nameproject}
-              </Link>
-              de &nbsp;
+              </Link>{" "}
+              de{" "}
               <Link
                 className="underline text-[#c19a49] hover:text-[#e8d0b0]"
                 target="_blank"
