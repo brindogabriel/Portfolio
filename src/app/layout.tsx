@@ -130,7 +130,10 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="es" className="scroll-smooth" suppressHydrationWarning>
-            <head>
+            <body
+                suppressHydrationWarning
+                className={`${medievalSharp.className} antialiased test-cursor scroll-smooth`}
+            >
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{
@@ -201,12 +204,7 @@ export default function RootLayout({
     y.parentNode.insertBefore(t,y);
 })(window, document, "clarity", "script", "hyzpuboza4");
                 `}</script>
-            </head>
 
-            <body
-                suppressHydrationWarning
-                className={`${medievalSharp.className} antialiased test-cursor scroll-smooth`}
-            >
                 {children}
 
                 <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js" />
