@@ -40,6 +40,26 @@
     },
     {
         "id": 3,
+        "name": "Cotiz-AR",
+        "images": [
+            {
+                "src": "/images/cotizar/cotiz-ar.png"
+            }
+        ],
+        "tecnologies": [
+            "Next.js",
+            "React",
+            "TypeScript",
+            "TailwindCSS"
+        ],
+        "description": {
+            "presentacion": "Aplicación web para consultar las cotizaciones del dólar en un solo lugar (oficial, blue, MEP y CCL), inspirada en la extensión DolarLive."
+        },
+        "githubLink": "Cotiz-AR",
+        "liveLink": "https://v0-cotiz-ar.vercel.app"
+    },
+    {
+        "id": 4,
         "name": "WhaChatGenLink",
         "images": [
             {
@@ -58,7 +78,7 @@
         "liveLink": "https://wha-chat-gen-link.vercel.app"
     },
     {
-        "id": 4,
+        "id": 5,
         "name": "CopyPast",
         "images": [
             {
@@ -76,7 +96,7 @@
         "liveLink": "https://www.copypast.com.ar"
     },
     {
-        "id": 5,
+        "id": 6,
         "name": "FomentAR",
         "images": [
             {
@@ -100,25 +120,5 @@
             "name": "Cristian Villavicencio",
             "linkedin": "https://www.linkedin.com/in/cristian-villavicencio-19572a177"
         }
-    },
-    {
-        "id": 6,
-        "name": "Cotiz-AR",
-        "images": [
-            {
-                "src": "/images/cotizar/cotiz-ar.png"
-            }
-        ],
-        "tecnologies": [
-            "Next.js",
-            "React",
-            "TypeScript",
-            "TailwindCSS"
-        ],
-        "description": {
-            "presentacion": "Aplicación web para consultar las cotizaciones del dólar en un solo lugar (oficial, blue, MEP y CCL), inspirada en la extensión DolarLive."
-        },
-        "githubLink": "Cotiz-AR",
-  "liveLink": "https://v0-cotiz-ar.vercel.app"
     }
 ]
