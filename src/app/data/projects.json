@@ -100,5 +100,24 @@
             "name": "Cristian Villavicencio",
             "linkedin": "https://www.linkedin.com/in/cristian-villavicencio-19572a177"
         }
+    },
+    {
+        "id": 6,
+        "name": "Cotiz-AR",
+        "images": [
+            {
+                "src": "/images/cotizar/cotiz-ar.png"
+            }
+        ],
+        "tecnologies": [
+            "Next.js",
+            "React",
+            "TypeScript",
+            "TailwindCSS"
+        ],
+        "description": {
+            "presentacion": "Aplicación web para consultar las cotizaciones del dólar en un solo lugar (oficial, blue, MEP y CCL), inspirada en la extensión DolarLive."
+        },
+        "githubLink": "Cotiz-AR"
     }
 ]
