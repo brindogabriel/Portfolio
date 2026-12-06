@@ -32,10 +32,100 @@ import type { Projects } from "./types";
 
 const BASE_GITHUB_URL = "https://github.com/brindogabriel";
 const BASE_LINKEDIN_URL = "https://www.linkedin.com/in";
+
+function ProjectCard({ proj }: { proj: Projects }) {
+    const hasLive = !!proj.liveLink;
+    const hasGit = !!proj.githubLink;
+    const cardHref = proj.liveLink
+        ? proj.liveLink
+        : hasGit
+          ? `${BASE_GITHUB_URL}/${proj.githubLink}`
+          : "#";
+    const footerJustifyClass =
+        hasLive && hasGit ? "justify-between" : "justify-center";
+
+    return (
+        <CardProject className="bg-[#1a1410] border-[#8c6d4b] overflow-hidden">
+            <div className="aspect-video w-full overflow-hidden">
+                <Link href={cardHref} target="_blank" className="cursor-pointer">
+                    <Image
+                        src={proj.images?.[0]?.src ?? ""}
+                        width={800}
+                        height={400}
+                        alt={proj.name}
+                        className="w-full h-full object-cover object-top transition-transform hover:scale-105"
+                    />
+                </Link>
+            </div>
+            <CardHeader>
+                <CardTitle className="text-[#c19a49]">{proj.name}</CardTitle>
+            </CardHeader>
+            <CardContent>
+                <p className="mb-4 text-[#e8d0b0]/80">
+                    {proj.description.presentacion}
+                </p>
+                {proj.coworker && (
+                    <p className="mb-4 text-[#e8d0b0]/80">
+                        Desarrollado en conjunto con mi compañero{" "}
+                        <Link
+                            className="underline text-[#c19a49] hover:text-[#e8d0b0]"
+                            target="_blank"
+                            href={proj.coworker.linkedin}
+                        >
+                            {proj.coworker.name}
+                        </Link>
+                    </p>
+                )}
+                <div className="flex flex-wrap gap-2 mb-4">
+                    {proj.tecnologies.map((t) => (
+                        <Badge
+                            key={t}
+                            className="bg-[#3d2e24] text-[#e8d0b0] hover:bg-[#4d3e34]"
+                        >
+                            {t}
+                        </Badge>
+                    ))}
+                </div>
+            </CardContent>
+            <CardFooter className={`flex ${footerJustifyClass} w-full`}>
+                {hasLive && (
+                    <Link
+                        href={proj.liveLink!}
+                        target="_blank"
+                        className="cursor-pointer"
+                    >
+                        <Button
+                            variant="outline"
+                            className="cursor-pointer border-[#c19a49] text-[#c19a49] hover:bg-[#c19a49]/20 min-w-[90px]"
+                        >
+                            <Chrome className="mr-2 h-4 w-4" /> Ver
+                        </Button>
+                    </Link>
+                )}
+                {hasGit && (
+                    <Link
+                        href={`${BASE_GITHUB_URL}/${proj.githubLink}`}
+                        target="_blank"
+                        className="cursor-pointer"
+                    >
+                        <Button
+                            variant="outline"
+                            className="border-[#c19a49] text-[#c19a49] hover:bg-[#c19a49]/20 min-w-[90px]"
+                        >
+                            <Github className="mr-2 h-4 w-4" /> Código
+                        </Button>
+                    </Link>
+                )}
+            </CardFooter>
+        </CardProject>
+    );
+}
+
 export default function Home() {
     const allProjects = projectsData as Projects[];
     const [showAll, setShowAll] = useState(false);
-    const visibleProjects = showAll ? allProjects : allProjects.slice(0, 3);
+    const featuredProjects = allProjects.slice(0, 3);
+    const extraProjects = allProjects.slice(3);
 
     return (
         <div className="min-h-screen bg-[#1a1410] text-[#e8d0b0] font-medieval">
@@ -297,111 +387,26 @@ export default function Home() {
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {visibleProjects.map((proj) => (
-                            <CardProject
-                                key={proj.id}
-                                className="bg-[#1a1410] border-[#8c6d4b] overflow-hidden"
-                            >
-                                <div className="aspect-video w-full overflow-hidden">
-                                    <Link
-                                        href={
-                                            proj.liveLink
-                                                ? proj.liveLink
-                                                : proj.githubLink
-                                                  ? `${BASE_GITHUB_URL}/${proj.githubLink}`
-                                                  : "#"
-                                        }
-                                        target="_blank"
-                                        className="cursor-pointer"
-                                    >
-                                        <Image
-                                            src={proj.images?.[0]?.src ?? ""}
-                                            width={800}
-                                            height={400}
-                                            alt={proj.name}
-                                            className="w-full h-full object-cover object-top transition-transform hover:scale-105"
-                                        />
-                                    </Link>
-                                </div>
-                                <CardHeader>
-                                    <CardTitle className="text-[#c19a49]">
-                                        {proj.name}
-                                    </CardTitle>
-                                </CardHeader>
-                                <CardContent>
-                                    <p className="mb-4 text-[#e8d0b0]/80">
-                                        {proj.description.presentacion}
-                                    </p>
-                                    {proj.coworker && (
-                                        <p className="mb-4 text-[#e8d0b0]/80">
-                                            Desarrollado en conjunto con mi
-                                            compañero{" "}
-                                            <Link
-                                                className="underline text-[#c19a49] hover:text-[#e8d0b0]"
-                                                target="_blank"
-                                                href={proj.coworker.linkedin}
-                                            >
-                                                {proj.coworker.name}
-                                            </Link>
-                                        </p>
-                                    )}
-                                    <div className="flex flex-wrap gap-2 mb-4">
-                                        {proj.tecnologies.map((t) => (
-                                            <Badge
-                                                key={t}
-                                                className="bg-[#3d2e24] text-[#e8d0b0] hover:bg-[#4d3e34]"
-                                            >
-                                                {t}
-                                            </Badge>
-                                        ))}
-                                    </div>
-                                </CardContent>
-                                {(() => {
-                                    const hasLive = !!proj.liveLink;
-                                    const hasGit = !!proj.githubLink;
-                                    const justifyClass =
-                                        hasLive && hasGit
-                                            ? "justify-between"
-                                            : "justify-center";
-                                    return (
-                                        <CardFooter
-                                            className={`flex ${justifyClass} w-full`}
-                                        >
-                                            {hasLive && (
-                                                <Link
-                                                    href={proj.liveLink!}
-                                                    target="_blank"
-                                                    className="cursor-pointer"
-                                                >
-                                                    <Button
-                                                        variant="outline"
-                                                        className="cursor-pointer border-[#c19a49] text-[#c19a49] hover:bg-[#c19a49]/20 min-w-[90px]"
-                                                    >
-                                                        <Chrome className="mr-2 h-4 w-4" />{" "}
-                                                        Ver
-                                                    </Button>
-                                                </Link>
-                                            )}
-                                            {hasGit && (
-                                                <Link
-                                                    href={`${BASE_GITHUB_URL}/${proj.githubLink}`}
-                                                    target="_blank"
-                                                    className="cursor-pointer"
-                                                >
-                                                    <Button
-                                                        variant="outline"
-                                                        className="border-[#c19a49] text-[#c19a49] hover:bg-[#c19a49]/20 min-w-[90px]"
-                                                    >
-                                                        <Github className="mr-2 h-4 w-4" />{" "}
-                                                        Código
-                                                    </Button>
-                                                </Link>
-                                            )}
-                                        </CardFooter>
-                                    );
-                                })()}
-                            </CardProject>
+                        {featuredProjects.map((proj) => (
+                            <ProjectCard key={proj.id} proj={proj} />
                         ))}
+                    </div>
+
+                    <div
+                        className={`grid transition-[grid-template-rows,opacity] duration-500 ease-in-out motion-reduce:transition-none ${
+                            showAll
+                                ? "grid-rows-[1fr] opacity-100"
+                                : "grid-rows-[0fr] opacity-0"
+                        }`}
+                        inert={!showAll}
+                    >
+                        <div className="min-h-0 overflow-hidden">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 pt-6">
+                                {extraProjects.map((proj) => (
+                                    <ProjectCard key={proj.id} proj={proj} />
+                                ))}
+                            </div>
+                        </div>
                     </div>
                     {allProjects.length > 3 && (
                         <div className="mt-8 text-center">
