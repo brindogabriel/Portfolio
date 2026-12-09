@@ -37,13 +37,13 @@
 - Creación de un sistema para gestionar actividades y recursos.  
 - Tecnologías usadas: **PHP**, **MySQL** y **Bootstrap**.  
 
-🔗 [Explorá mi portfolio completo aquí](https://www.gabrielbrindo.com.ar)
+🔗 [Explorá mi portfolio completo aquí](https://portfolio-git-main-brindogabriels-projects.vercel.app)
 
 ---
 
 ## 📞 **Contacto**
 
 - 🌐 **LinkedIn**: [Gabriel Sebastian Brindo](https://www.linkedin.com/in/gabrielsebastianbrindo)  
-- ✉️ **Email**: [gabrielbrindo18@gmail.com](mailto:gabrielbrindo18@gmail.com)  
+- ✉️ **Email**: [gabrielbrindo18@gmail.com](mailto:gabrielbrindo18@gmail.com?subject=Propuesta%20de%20trabajo)  
 
 📌 **Estoy listo para nuevos desafíos y proyectos emocionantes.** ¡Hablemos!  
